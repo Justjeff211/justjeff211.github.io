@@ -1,0 +1,43 @@
+#ares-open {
+ position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));
+ display:grid;place-items:center;z-index:80;
+ width:50px;height:50px;padding:6px;border-radius:50%;
+ background:radial-gradient(circle at 30% 15%,#3d7bff,#1c2742 55%,#070b17);
+ border:1px solid #9db9ff;box-shadow:0 4px 22px #070b1740,0 0 14px var(--glow-violet);
+ transition:transform .2s;
+}
+#ares-open svg{width:100%;height:100%}
+#ares-open:hover{transform:translateY(-3px)}
+.jump{right:17px;bottom:calc(76px + env(safe-area-inset-bottom))}
+#ares {
+ position:fixed;inset:auto 16px calc(16px + env(safe-area-inset-bottom)) auto;
+ margin:0;padding:0 20px 18px;width:min(374px,calc(100vw - 32px));
+ max-height:calc(100dvh - 42px);overscroll-behavior:contain;
+ border:1px solid var(--electric-blue);border-radius:18px;
+ background:var(--surface);color:var(--text-primary);font-size:.95rem;
+ box-shadow:0 18px 64px #070b1740;
+}
+#ares[open]{animation:arrival .22s ease-out}
+#ares::backdrop{background:rgba(7,11,23,.38)}
+#ares header{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:var(--surface);padding:12px 0;z-index:2}
+#ares h2{font-size:1.8rem;font-weight:850;letter-spacing:-.05em}
+#ares h2 span{color:var(--electric-blue)}
+#ares button{padding:10px 12px;border-radius:12px;border:1px solid var(--border);font-size:.8rem}
+#ares button:hover{border-color:var(--electric-blue)}
+#ares header button{width:42px;height:42px;padding:0;font-size:1.6rem}
+#ares form,.ares-quick{display:flex;gap:7px;position:static}
+#ares form{margin:16px 0 12px}
+#ares input{flex:1;min-width:0;border-radius:10px;padding:10px;background:var(--background);border:1px solid var(--text-muted);color:inherit;font:inherit;font-size:16px}
+#ares input::placeholder{color:var(--text-muted)}
+#ares form button{background:var(--yellow-accent);color:var(--button-text)}
+.ares-quick{flex-wrap:wrap}
+.ares-results{font-size:.87rem}
+.ares-results article,.ares-results:not(:empty){margin-top:16px}
+.ares-results article{padding-left:12px;border-left:2px solid var(--electric-blue)}
+.ares-results a{font-weight:700}
+#ares small{display:block;margin-top:22px;font-size:.72rem;color:var(--text-muted)}
+@media(max-width:520px){
+ #ares-open{width:46px;height:46px;right:10px}
+ .jump{right:10px}
+ #ares{padding-inline:15px}
+}

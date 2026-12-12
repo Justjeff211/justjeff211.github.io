@@ -1,0 +1,89 @@
+
+(() => {
+'use strict';
+const base = new URL('../', document.currentScript.src);
+const topics=[
+['About Mojalefa','about mojalefa who jeff justjeff letsoara introduction bio','Meet Mojalefa and find out why he started building security labs.','index.html#about'],
+['Investigations','writeups cases analysis reports investigations dfir','Read the security investigations and technical write-ups.','writeups.html'],
+['Stoneage Logistics','azure cloud sentinel infrastructure lab stoneage hybrid bicep soc enterprise','Mojalefa built a hybrid SOC lab for a fictional logistics company. See how Windows and Linux events reached three SIEMs.','stoneage.html'],
+['Conti investigation','conti ransomware investigation findings splunk incident sysmon','The report covers 28,145 events. Start with the unusual executable path and follow the timeline.','conti.html'],
+['Detection library','detection detections queries query rules kql spl email phishing splunk hunting','Inspect the failed-logon rule and email detections, including evidence and false positives.','detections.html'],
+['Architecture library','network diagrams architecture networking topology designs','Explore seven network designs and their trade-offs.','architecture.html'],
+['Credentials','sc-200 security+ cysa+ az-900 sc-900 certificates certs certifications qualifications credentials earned badges','Check the five professional certifications and additional earned credentials with issuer links.','certifications.html'],
+['Experience','job history experience background employment career support journey','See professional support roles and volunteer training separately.','journey.html'],
+['Public CV','cv resume résumé download','Open the PDF version of Mojalefa’s CV.','assets/cv/Mojalefa-Letsoara-CV.pdf'],
+['Contact','contact hire hiring message connect','Use the portfolio contact form.','index.html#contact'],
+['Journal','journal posts writing blog','Open Mojalefa’s personal journal.','journal.html'],
+['2026 in review','2026 review year reflection retrospective','Read Mojalefa’s personal account of the year.','year-in-review/2026/'],
+['Technical skills','expertise skills tools iam identity','Explore technical skills and areas in development.','skills.html'],
+['Projects','projects portfolio work builds','Explore independent projects and investigation reports.','index.html#projects']
+];
+const launcher = document.createElement('button');
+launcher.id = 'ares-open';
+launcher.type = 'button';
+launcher.title = 'Open Ares portfolio guide';
+launcher.setAttribute('aria-label', launcher.title);
+launcher.setAttribute('aria-haspopup', 'dialog');
+launcher.setAttribute('aria-controls', 'ares');
+launcher.innerHTML = `<svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+ <path stroke="#9db9ff" stroke-width="2" d="M20 6v6M4 20v6m32-6v6" stroke-linecap="round"/>
+ <circle cx="20" cy="5" r="3" fill="#f5c518"/>
+ <rect x="6" y="10" width="28" height="24" rx="9" fill="#e8ecf6"/>
+ <rect x="9" y="14" width="22" height="13" rx="6" fill="#0d1428"/>
+ <path stroke="#9db9ff" stroke-width="3.6" d="M15 19v3m10-3v3" stroke-linecap="round"/>
+ <path stroke="#1c2742" stroke-width="1.7" d="M17 30q3 2 6 0" stroke-linecap="round"/>
+</svg>`;
+const panel = document.createElement('dialog');
+panel.id = 'ares';
+panel.setAttribute('aria-labelledby','ares-title');
+panel.innerHTML = `
+ <header><h2 id="ares-title">Ares<span>.</span></h2>
+ <button type="button" aria-label="Close Ares" autofocus>×</button></header>
+ <p>What would you like to explore?</p>
+ <form role="search">
+ <input type="search" aria-label="Search the portfolio" placeholder="Try “Azure lab”" maxlength="180" required>
+ <button>Find</button></form>
+ <div class="ares-quick"><button>Projects</button><button>Credentials</button><button>Download CV</button><button>Contact</button></div>
+ <div class="ares-results" aria-live="polite"></div>
+ <small>Portfolio guide · Keyword search on your device</small>`;
+document.body.append(launcher,panel);
+const input=panel.querySelector('input');
+const results=panel.querySelector('.ares-results');
+launcher.onclick=()=>panel.showModal();
+panel.querySelector('header button').onclick=()=>panel.close();
+panel.addEventListener('click',e=>{
+  if(e.target.closest('a')) panel.close();
+  if(e.target===panel){
+    const r=panel.getBoundingClientRect();
+    if(e.clientX<r.left || e.clientX>r.right || e.clientY<r.top || e.clientY>r.bottom) panel.close();
+  }
+});
+function search(query) {
+  const words=new Set(query.toLowerCase().match(/[\p{L}\d]+(?:-\d+|\+)?/gu)||[]);
+  const hits=topics.map(topic=>({topic,score:topic[1].split(' ').filter(w=>words.has(w)).length}))
+    .filter(hit=>hit.score).sort((a,b)=>b.score-a.score);
+  results.replaceChildren();
+  if(!hits.length) results.textContent='Try “about”, “Conti”, “architecture” or “journal”.';
+  for(const {topic:[title,,copy,path]} of hits.slice(0,2)){
+    const card=document.createElement('article');
+    const link=document.createElement('a');
+    const text=document.createElement('p');
+    link.href=new URL(path,base);
+    if(path.endsWith('.pdf')){
+      link.download='';
+      link.search='?v=20261212';
+    }
+    link.textContent=title+' ↗';
+    text.textContent=copy;
+    card.append(link,text);
+    results.append(card);
+  }
+  input.blur();
+  results.querySelector('a')?.focus({preventScroll:true});
+  panel.scrollTop=0;
+}
+panel.querySelector('form').onsubmit=e=>{e.preventDefault();search(input.value)};
+panel.querySelectorAll('.ares-quick button').forEach(btn=>{
+  btn.onclick=()=>{input.value=btn.textContent;search(input.value)};
+});
+})();
