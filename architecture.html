@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en-ZA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="js/theme.js"></script>
+<title>Architecture library — JustJeff Cyber</title><meta name="description" content="Architecture library by Mojalefa L. Letsoara. Explore the projects, investigations and field notes behind JustJeff Cyber.">
+<link rel="canonical" href="https://justjeff211.github.io/architecture.html"><meta property="og:title" content="Architecture library — JustJeff Cyber"><meta property="og:description" content="Architecture library by Mojalefa L. Letsoara. Explore the projects, investigations and field notes behind JustJeff Cyber."><meta property="og:url" content="https://justjeff211.github.io/architecture.html"><meta property="og:image" content="https://justjeff211.github.io/assets/share.jpg">
+<link rel="icon" href="assets/icon.svg"><link rel="preload" as="font" type="font/ttf" crossorigin href="assets/montserrat.ttf">
+<link rel="stylesheet" href="css/style.css?v=20261212"><link rel="stylesheet" href="css/extra.css?v=20261212"><link rel="stylesheet" href="css/pages.css?v=20261212"><link rel="stylesheet" href="css/edition.css?v=20261212">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Architecture library \u2014 JustJeff Cyber", "url": "https://justjeff211.github.io/architecture.html", "mainEntity": {"@type": "Person", "name": "Mojalefa L. Letsoara", "sameAs": ["https://github.com/Justjeff211", "https://www.linkedin.com/in/mojalefa-l-letsoara283b5a211/"]}}</script>
+</head><body id="top"><a href="#content" class="skip">Skip to content</a>
+<nav class="mast" aria-label="Main"><a class="mark" href="index.html">JUSTJEFF <b>CYBER.</b></a>
+<button id="menu" aria-controls="links" aria-expanded="false" hidden>Menu</button><div id="links"><a href="index.html#about">About</a><a href="index.html#capabilities">Expertise</a><a href="index.html#projects">Work</a><a href="certifications.html">Credentials</a><a href="journal.html">Journal</a><a href="journey.html">Journey</a><a href="index.html#contact">Contact</a></div>
+<a class="download" href="assets/cv/Mojalefa-Letsoara-CV.pdf?v=20261212" download>Download CV ↓</a><button type="button" hidden data-theme-toggle aria-label="Switch to day mode">
+<span class="day"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg>Day</span>
+<span class="night"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/></svg>Night</span>
+</button><progress aria-label="Reading progress" value="0"></progress></nav>
+<main id="content" tabindex="-1"><header class="essay lead"><div class="kicker">Architecture library</div><h1>Understanding what we're defending.</h1><p>These are my reference designs. I use them to trace trust boundaries, identify monitoring points and think through failure modes. Stoneage is a separate implemented lab.</p></header><section class="essay" id="branch-office-architecture"><div class="kicker">Network design · conceptual</div><h2>Branch Office Network Architecture</h2><a class="zoom" href="assets/branch-office-architecture.webp"><img loading="lazy" src="assets/branch-office-architecture.webp" alt="Branch Office Network Architecture topology. Open full size."></a><ul>
+<li>Modern branch design increasingly uses <strong>SD-WAN with local breakout</strong>: low-risk traffic (general web browsing, SaaS apps like Microsoft 365) exits directly to the internet from the branch, while sensitive or internal traffic is still backhauled to head office or a cloud security stack for inspection.</li>
+<li>This is a direct evolution from the older hub-and-spoke model above and it keeps the security benefits of centralised inspection for traffic that needs it without forcing every request through head office regardless of risk.</li>
+<li>Branch resilience typically comes from a secondary uplink (e.g. an LTE/5G failover connection on the SD-WAN appliance) rather than a second physical circuit which keeps costs proportionate to a branch&#39;s size.</li>
+</ul>
+<p><strong>Reference:</strong> <a href="https://learn.microsoft.com/en-us/azure/networking/">SD-WAN architecture overview - Azure Networking</a></p>
+
+</section><section class="essay" id="dmz-architecture"><div class="kicker">Network design · conceptual</div><h2>DMZ (Demilitarised Zone) Architecture</h2><a class="zoom" href="assets/dmz-architecture.webp"><img loading="lazy" src="assets/dmz-architecture.webp" alt="DMZ (Demilitarised Zone) Architecture topology. Open full size."></a><ul>
+<li>The dual-firewall design means a compromised DMZ host still has a second firewall standing between it and the internal network and the attacker doesn&#39;t get a direct path inward just because they&#39;ve breached the perimeter.</li>
+<li>Only internet-facing services live in the DMZ (web servers, mail relays, reverse proxies) - nothing here should hold sensitive internal data since the DMZ is deliberately the network segment most exposed to attack.</li>
+<li>In cloud environments, the same principle carries over as a <strong>hub network with a dedicated inspection subnet</strong> - Azure Firewall or an NVA sitting between the public-facing subnet and the rest of the estate.</li>
+</ul>
+<p><strong>Reference:</strong> <a href="https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-41r1.pdf">NIST SP 800-41 - Guidelines on Firewalls and Firewall Policy</a></p>
+
+</section><section class="essay" id="full-mesh-topology"><div class="kicker">Network design · conceptual</div><h2>Full Mesh Topology</h2><a class="zoom" href="assets/full-mesh-topology.webp"><img loading="lazy" src="assets/full-mesh-topology.webp" alt="Full Mesh Topology topology. Open full size."></a><ul>
+<li>Every site has a direct path to every other site, so there&#39;s no single hub whose failure takes down the whole network and no backhaul penalty for site-to-site traffic.</li>
+<li>The cost scales badly: for <em>n</em> sites and full mesh needs n(n-1)/2 connections. Four sites is six links; ten sites is forty-five. Past a handful of sites, this becomes unmanageable without something like a transit hub taking over the routing.</li>
+<li>In practice, full mesh is reserved for a small number of latency-sensitive sites - trading infrastructure, real-time replication between data centres rather than general branch connectivity.</li>
+</ul>
+<p><strong>Reference:</strong> <a href="https://learn.microsoft.com/en-us/azure/architecture/networking/">Network topology fundamentals - Azure Architecture Center</a></p>
+
+</section><section class="essay" id="hub-and-spoke-wan"><div class="kicker">Network design · conceptual</div><h2>Hub &amp; Spoke - Enterprise WAN</h2><a class="zoom" href="assets/hub-and-spoke-wan.webp"><img loading="lazy" src="assets/hub-and-spoke-wan.webp" alt="Hub &amp; Spoke - Enterprise WAN topology. Open full size."></a><ul>
+<li>All branch-to-branch and branch-to-internet traffic is backhauled through the head office which is where inspection, logging and policy enforcement are centralised.</li>
+<li>This keeps security tooling (firewall, IDS/IPS, web filtering) concentrated at one site rather than duplicated across every branch which is cheaper to run and easier to audit.</li>
+<li>The trade-off is latency and a single point of failure which is a head office outage takes every branch&#39;s internet access down with it which turns out to be the main reason organisations move towards SD-WAN with local breakout instead.</li>
+</ul>
+<p><strong>Reference:</strong> <a href="https://www.cisco.com/c/en/us/solutions/enterprise-networks/index.html">Cisco WAN architecture guidance</a></p>
+
+</section><section class="essay" id="hybrid-cloud-architecture"><div class="kicker">Network design · conceptual</div><h2>Hybrid Cloud Network Architecture</h2><a class="zoom" href="assets/hybrid-cloud-architecture.webp"><img loading="lazy" src="assets/hybrid-cloud-architecture.webp" alt="Hybrid Cloud Network Architecture topology. Open full size."></a><ul>
+<li><strong>ExpressRoute</strong> (or an equivalent private connection) keeps traffic off the public internet entirely which matters for latency-sensitive or compliance-bound workloads that can&#39;t tolerate the variability of a VPN over the internet.</li>
+<li>Hybrid is rarely a permanent end-state by design ...it&#39;s usually a transition point on the way to full cloud migration or a deliberate long-term split where certain workloads (legacy, regulatory, latency-bound) stay on-premises indefinitely.</li>
+<li>Azure Site Recovery and Azure Backup extend disaster recovery into the cloud without requiring a full second physical data centre. This is a common first step organisations take before migrating live workloads.</li>
+</ul>
+<p><strong>Reference:</strong> <a href="https://learn.microsoft.com/en-us/azure/architecture/hybrid/hybrid-start-here">Azure hybrid cloud architecture</a></p>
+
+</section><section class="essay" id="multi-region-architecture"><div class="kicker">Network design · conceptual</div><h2>Multi-Region Architecture</h2><a class="zoom" href="assets/multi-region-architecture.webp"><img loading="lazy" src="assets/multi-region-architecture.webp" alt="Multi-Region Architecture topology. Open full size."></a><ul>
+<li>The traffic manager (e.g. Azure Front Door, Traffic Manager) routes users to the nearest or healthiest region based on latency, priority or health checks. This is what makes failover automatic rather than a manual DNS change during an incident.</li>
+<li><strong>Active-passive</strong> (shown here) keeps the secondary region on standby with replicated data, ready to be promoted. <strong>Active-active</strong> would serve live traffic from both regions simultaneously at the cost of needing to handle data consistency across two live write paths.</li>
+<li>Regulatory data residency requirements often shape this decision as much as resilience does, some organisations run multi-region specifically to keep data within a jurisdiction&#39;s borders not purely for uptime.</li>
+</ul>
+<p><strong>Reference:</strong> <a href="https://learn.microsoft.com/en-us/azure/reliability/regions-overview">Azure multi-region design guidance</a></p>
+
+</section><section class="essay" id="transit-gateway-architecture"><div class="kicker">Network design · conceptual</div><h2>Transit Gateway Architecture</h2><a class="zoom" href="assets/transit-gateway-architecture.webp"><img loading="lazy" src="assets/transit-gateway-architecture.webp" alt="Transit Gateway Architecture topology. Open full size."></a><ul>
+<li>Rather than peering every VNet/VPC directly with every other one, each network peers once with the transit gateway which handles routing between them centrally.</li>
+<li>This is what makes large environments (dozens of VNets, multiple on-premises sites) manageable. Route tables are maintained in one place instead of across every individual peering relationship.</li>
+<li>Azure&#39;s equivalent is <strong>Virtual WAN</strong>; not sure what AWS calls it or GCP. I believe there is a chance that the architectural pattern is the same across clouds even where the product name differs.</li>
+</ul>
+<p><strong>Reference:</strong> <a href="https://learn.microsoft.com/en-us/azure/virtual-wan/virtual-wan-about">Azure Virtual WAN documentation</a></p>
+
+</section><section class="essay" id="source"><div class="kicker">Source</div><h2>Diagram library</h2><a class="more" href="https://github.com/Justjeff211/enterprise-network-architecture-library">Original Mermaid files ↗</a></section></main>
+<footer class="end"><div><a class="more" href="https://github.com/Justjeff211">GitHub ↗</a><a class="more" href="https://www.linkedin.com/in/mojalefa-l-letsoara283b5a211/">LinkedIn ↗</a><a class="more" href="year-in-review/">Year in review ↗</a><a class="more" href="journal.html">Journal ↗</a></div><p>The work continues.<br>Mojalefa L. Letsoara.<br>JustJeff Cyber.</p><a href="#top">Back to top ↑</a></footer>
+<dialog><form method="dialog"><button>Close ×</button></form><img alt=""></dialog>
+<script src="js/main.js?v=20261212"></script><script src="js/edition.js?v=20261212"></script></body></html>

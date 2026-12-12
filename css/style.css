@@ -250,26 +250,8 @@ body.menu-open .top-nav { background: rgba(15,17,21,0.95); backdrop-filter: blur
   justify-content: center; align-items: center; text-align: center;
   padding: 120px 0 80px; position: relative;
 }
-.hero-grid {
-  position: absolute; bottom: 0; left: 50%; height: 80%;
-  width: 100vw; transform: translateX(-50%);
-  z-index: 0; pointer-events: none;
-  --mx: 50%; --my: 50%;
-  background-image:
-    linear-gradient(to right, rgba(156,163,175,0.22) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(156,163,175,0.22) 1px, transparent 1px);
-  background-size: 120px 120px;
-  background-position: center bottom;
-  -webkit-mask-image:
-    radial-gradient(circle 300px at var(--mx) var(--my), rgba(0,0,0,1) 0%, transparent 65%),
-    linear-gradient(to bottom, transparent 0%, transparent 25%, rgba(0,0,0,0.1) 45%, rgba(0,0,0,0.25) 70%, rgba(0,0,0,0.4) 100%);
-  mask-image:
-    radial-gradient(circle 300px at var(--mx) var(--my), rgba(0,0,0,1) 0%, transparent 65%),
-    linear-gradient(to bottom, transparent 0%, transparent 25%, rgba(0,0,0,0.1) 45%, rgba(0,0,0,0.25) 70%, rgba(0,0,0,0.4) 100%);
-  -webkit-mask-composite: source-over;
-  mask-composite: add;
-}
-.hero > *:not(.hero-grid) { position: relative; z-index: 1; }
+
+
 .hero-badge {
   display: inline-flex; align-items: center; gap: 10px;
   padding: 10px 24px; border-radius: 100px;

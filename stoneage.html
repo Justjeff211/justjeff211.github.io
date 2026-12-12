@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en-ZA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="js/theme.js"></script>
+<title>Enterprise Hybrid SOC Lab — JustJeff Cyber</title><meta name="description" content="Enterprise Hybrid SOC Lab by Mojalefa L. Letsoara. Explore the projects, investigations and field notes behind JustJeff Cyber.">
+<link rel="canonical" href="https://justjeff211.github.io/stoneage.html"><meta property="og:title" content="Enterprise Hybrid SOC Lab — JustJeff Cyber"><meta property="og:description" content="Enterprise Hybrid SOC Lab by Mojalefa L. Letsoara. Explore the projects, investigations and field notes behind JustJeff Cyber."><meta property="og:url" content="https://justjeff211.github.io/stoneage.html"><meta property="og:image" content="https://justjeff211.github.io/assets/share.jpg">
+<link rel="icon" href="assets/icon.svg"><link rel="preload" as="font" type="font/ttf" crossorigin href="assets/montserrat.ttf">
+<link rel="stylesheet" href="css/style.css?v=20261212"><link rel="stylesheet" href="css/extra.css?v=20261212"><link rel="stylesheet" href="css/pages.css?v=20261212"><link rel="stylesheet" href="css/edition.css?v=20261212">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Enterprise Hybrid SOC Lab \u2014 JustJeff Cyber", "url": "https://justjeff211.github.io/stoneage.html", "mainEntity": {"@type": "Person", "name": "Mojalefa L. Letsoara", "sameAs": ["https://github.com/Justjeff211", "https://www.linkedin.com/in/mojalefa-l-letsoara283b5a211/"]}}</script>
+</head><body id="top"><a href="#content" class="skip">Skip to content</a>
+<nav class="mast" aria-label="Main"><a class="mark" href="index.html">JUSTJEFF <b>CYBER.</b></a>
+<button id="menu" aria-controls="links" aria-expanded="false" hidden>Menu</button><div id="links"><a href="index.html#about">About</a><a href="index.html#capabilities">Expertise</a><a href="index.html#projects">Work</a><a href="certifications.html">Credentials</a><a href="journal.html">Journal</a><a href="journey.html">Journey</a><a href="index.html#contact">Contact</a></div>
+<a class="download" href="assets/cv/Mojalefa-Letsoara-CV.pdf?v=20261212" download>Download CV ↓</a><button type="button" hidden data-theme-toggle aria-label="Switch to day mode">
+<span class="day"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg>Day</span>
+<span class="night"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/></svg>Night</span>
+</button><progress aria-label="Reading progress" value="0"></progress></nav>
+<main id="content" tabindex="-1"><header class="essay lead"><div class="kicker">Independent lab · fictional client</div><h1>Stoneage Logistics</h1><p>I wanted to understand what happens between an event on a workstation and an alert on an analyst’s screen.</p></header><section class="essay" id="flagship"><div class="kicker">Featured engineering project · Stoneage Logistics</div><h2>From theory to implementation.</h2><p>I wanted to go beyond configuring a SIEM and calling it a SOC. For a fictional logistics company, I built a hybrid Azure lab. The question that kept me busy was simple. Could I follow an event from an endpoint all the way to the analyst?</p>      <article id="stoneage" class="tile wide reveal">
+        <div class="tile-visual">
+          <span class="tile-badge">Flagship · Private Repo</span>
+          <span class="tile-hours">Phases 1 to 10 complete</span>
+
+          <a class="zoom" href="assets/racks.webp"><img loading="lazy" decoding="async" width="1152" height="648" src="assets/racks.webp" srcset="assets/racks-small.webp 640w, assets/racks.webp 1152w" sizes="(max-width:800px) 90vw, 560px" alt="3D illustration of Three server stacks linked by fibre cables"></a>
+        </div>
+        <details class="schematic">
+          <summary>View technical diagram</summary>
+          <div class="diagram-art"><svg viewBox="0 0 900 300" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="hubGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#3d7bff"/><stop offset="100%" stop-color="#9db9ff"/>
+              </linearGradient>
+              <filter id="hubGlow"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+              <linearGradient id="scanGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#9db9ff" stop-opacity="0"/>
+                <stop offset="50%" stop-color="#9db9ff" stop-opacity="0.5"/>
+                <stop offset="100%" stop-color="#9db9ff" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+
+            <g stroke="#9db9ff" stroke-width="0.5" opacity="0.1">
+            </g>
+
+
+            <g fill="#0d1428" stroke="#9db9ff" stroke-width="1.2" opacity="0.9">
+              <rect x="60" y="50" width="118" height="46" rx="7"/>
+              <rect x="60" y="118" width="118" height="46" rx="7"/>
+              <rect x="60" y="186" width="118" height="46" rx="7"/>
+            </g>
+            <g font-family="Montserrat, sans-serif" font-size="9" font-weight="600" fill="#8f9bb8" letter-spacing="1">
+              <text x="119" y="78" text-anchor="middle">ACTIVE DIR</text>
+              <text x="119" y="146" text-anchor="middle">WINDOWS</text>
+              <text x="119" y="214" text-anchor="middle">LINUX</text>
+            </g>
+
+
+            <g stroke="url(#hubGrad)" stroke-width="1.4" fill="none" class="flow-dash" opacity="0.85">
+              <path d="M178 73H300v67"/>
+              <path d="M178 141H300"/>
+              <path d="M178 209H300v-67"/>
+            </g>
+
+
+            <rect x="300" y="106" width="150" height="72" rx="12" fill="#0d1428" stroke="#9db9ff" stroke-width="1.8" filter="url(#hubGlow)"/>
+            <text x="375" y="136" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="11" font-weight="700" fill="#9db9ff" letter-spacing="1.5">AZURE HUB</text>
+            <text x="375" y="152" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="8" font-weight="500" fill="#8f9bb8" letter-spacing="1.2">LANDING ZONE</text>
+
+
+            <g stroke="#f5c518" stroke-width="1.3" fill="none" class="flow-dash" opacity="0.9">
+              <path d="M450 128H560"/>
+              <path d="M450 156H560"/>
+            </g>
+            <g fill="#0d1428" stroke="#f5c518" stroke-width="1.2">
+              <rect x="560" y="106" width="106" height="40" rx="7"/>
+              <rect x="560" y="156" width="106" height="40" rx="7"/>
+            </g>
+            <g font-family="Montserrat, sans-serif" font-size="9" font-weight="600" fill="#f5c518" letter-spacing="1">
+              <text x="613" y="131" text-anchor="middle">ZEEK</text>
+              <text x="613" y="181" text-anchor="middle">SURICATA</text>
+            </g>
+
+
+            <g stroke="#9db9ff" stroke-width="1.4" fill="none" class="flow-dash" opacity="0.85">
+              <path d="M666 126h60V78h34"/>
+              <path d="M666 176h60v46h34"/>
+              <path d="M666 151h94"/>
+            </g>
+            <g fill="#0d1428" stroke="#9db9ff" stroke-width="1.4">
+              <rect x="760" y="56" width="106" height="44" rx="8"/>
+              <rect x="760" y="130" width="106" height="44" rx="8"/>
+              <rect x="760" y="200" width="106" height="44" rx="8"/>
+            </g>
+            <g font-family="Montserrat, sans-serif" font-size="9" font-weight="600" fill="#9db9ff" letter-spacing="1">
+              <text x="813" y="83" text-anchor="middle">SENTINEL</text>
+              <text x="813" y="157" text-anchor="middle">WAZUH</text>
+              <text x="813" y="227" text-anchor="middle">SPLUNK</text>
+            </g>
+
+            <circle cx="375" cy="142" r="14" fill="none" stroke="#9db9ff" stroke-width="1" class="pulse-ring"/>
+            <circle cx="375" cy="142" r="14" fill="none" stroke="#9db9ff" stroke-width="1" class="pulse-ring d2"/>
+            <rect class="scan-line" x="0" y="0" width="900" height="26" fill="url(#scanGrad)"/>
+          </svg></div>
+        </details>
+
+        <div class="tile-body">
+          <h3 class="tile-title">Enterprise Hybrid SOC Lab, Stoneage Logistics</h3>
+          <p class="tile-lede">
+            For this independent simulation I took on the work of designing,
+            deploying and defending a hybrid Azure environment for a fictional logistics client,
+            end to end.
+          </p>
+
+          <button class="tile-toggle" data-tile-toggle aria-expanded="false">
+            <span>Click for details</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+
+          <div class="tile-detail"><div class="tile-detail-inner">
+            <p>
+              Phases 1 to 10 are complete: Azure foundation, Active Directory, Windows and Linux
+              endpoints, Zeek and Suricata network monitoring, Wazuh, Microsoft Sentinel and Splunk
+              Enterprise, all verified with real telemetry flowing through the stack.
+            </p>
+            <p>
+              The build follows the shape of a real engagement rather than a tutorial: landing zone
+              first, then identity, then endpoints, then the sensors, then the SIEM layer that has to
+              make sense of all of it. Detection engineering, threat hunting and incident response
+              run on top of what the environment actually produces.
+            </p>
+            <ul class="tile-tags">
+              <li>Bicep</li><li>Azure CLI</li><li>Microsoft Sentinel</li><li>Wazuh</li><li>Splunk</li><li>Zeek</li><li>Suricata</li>
+            </ul>
+            <a href="https://www.linkedin.com/in/mojalefa-l-letsoara283b5a211/" class="tile-link" target="_blank" rel="noopener">
+              Private repo, request the write-up
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M7 7h10v10"/></svg>
+            </a>
+          </div></div>
+        </div>
+      </article><a class="more" href="stoneage.html">Inside the build ↗</a></section><section class="essay" id="decisions"><div class="kicker">Design decisions</div><h2>Where did the event go?</h2><p>I used Bicep and the Azure CLI to build the hub-and-spoke network. Separating the shared services from the endpoints made it easier to reason about where to observe traffic. Active Directory provided the identity context.</p><p>On Windows I used Sysmon, and on Linux I used auditd. Zeek and Suricata supplied the network view. The challenge with three SIEMs was knowing whether they were actually receiving the data. I verified ingestion in Wazuh, Microsoft Sentinel and Splunk before treating any of them as a source for an investigation.</p><p>The diagram summarises the build. My repository remains private. The Darktrace integration is a design, and detection engineering, hunting and response exercises are ongoing. I’d document a repeatable telemetry check for each source so that a missing event is easier to trace.</p><a class="more" href="architecture.html">Compare network designs ↗</a></section></main>
+<footer class="end"><div><a class="more" href="https://github.com/Justjeff211">GitHub ↗</a><a class="more" href="https://www.linkedin.com/in/mojalefa-l-letsoara283b5a211/">LinkedIn ↗</a><a class="more" href="year-in-review/">Year in review ↗</a><a class="more" href="journal.html">Journal ↗</a></div><p>The work continues.<br>Mojalefa L. Letsoara.<br>JustJeff Cyber.</p><a href="#top">Back to top ↑</a></footer>
+<dialog><form method="dialog"><button>Close ×</button></form><img alt=""></dialog>
+<script src="js/main.js?v=20261212"></script><script src="js/edition.js?v=20261212"></script></body></html>
