@@ -1,9 +1,9 @@
-.journal-index{display:flex;flex-wrap:wrap;gap:.5rem 1.65rem;margin-top:2rem}
-.journal-index a,.lab-note summary{font-weight:650;font-size:.95rem;padding:.55rem 0}
-#linkedin .gold{margin-right:1.5rem}
-.lab-note{padding:2.5rem 0;border-top:1px solid var(--border);max-width:78ch}
-.lab-note h3{font-size:clamp(1.4rem,3vw,2rem);line-height:1.25;letter-spacing:-.025em}
-.lab-note blockquote{font-size:1.06rem;line-height:1.75;color:var(--text-primary);font-weight:450;padding-left:1.2rem;border-left:3px solid var(--electric-blue)}
-.lab-note summary{cursor:pointer;color:var(--light-blue)}
-.lab-note details p{padding:1rem 0;line-height:1.8}
-.lab-note details[open]{border-bottom:1px solid var(--border)}
+.journal-cover {
+  min-height: 65svh;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+.journal-cover h1 span { color: var(--gold); }
+.journal-cover p { color: var(--text-muted); }
