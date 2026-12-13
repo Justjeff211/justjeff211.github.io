@@ -6,11 +6,12 @@ const topics=[
 ['About Mojalefa','about mojalefa who jeff justjeff letsoara introduction bio','Meet Mojalefa and find out why he started building security labs.','index.html#about'],
 ['Investigations','writeups cases analysis reports investigations dfir','Read the security investigations and technical write-ups.','writeups.html'],
 ['Stoneage Logistics','azure cloud sentinel infrastructure lab stoneage hybrid bicep soc enterprise','Mojalefa built a hybrid SOC lab for a fictional logistics company. See how Windows and Linux events reached three SIEMs.','stoneage.html'],
-['Conti investigation','conti ransomware investigation findings splunk incident sysmon','The report covers 28,145 events. Start with the unusual executable path and follow the timeline.','conti.html'],
+['Sentinel Hub Lab','azure hub spoke sentinel design decisions networking','See why Mojalefa paused his Azure build after verifying networking and identity.','index.html#sentinel-hub'],
+['Conti · TryHackMe lab','conti ransomware investigation findings splunk incident sysmon','A simulated investigation in a lab VM. Start with the unusual executable path and follow the timeline.','conti.html'],
 ['Detection library','detection detections queries query rules kql spl email phishing splunk hunting','Inspect the failed-logon rule and email detections, including evidence and false positives.','detections.html'],
 ['Architecture library','network diagrams architecture networking topology designs','Explore seven network designs and their trade-offs.','architecture.html'],
 ['Credentials','sc-200 security+ cysa+ az-900 sc-900 certificates certs certifications qualifications credentials earned badges','Check the five professional certifications and additional earned credentials with issuer links.','certifications.html'],
-['Experience','job history experience background employment career support journey','See professional support roles and volunteer training separately.','journey.html'],
+['Experience','field service engineer job history experience background employment career support journey','See professional support roles and volunteer training separately.','journey.html'],
 ['Public CV','cv resume résumé download','Open the PDF version of Mojalefa’s CV.','assets/cv/Mojalefa-Letsoara-CV.pdf'],
 ['Contact','contact hire hiring message connect','Use the portfolio contact form.','index.html#contact'],
 ['Journal','journal posts writing blog','Open Mojalefa’s personal journal.','journal.html'],
@@ -63,7 +64,7 @@ function search(query) {
   const hits=topics.map(topic=>({topic,score:topic[1].split(' ').filter(w=>words.has(w)).length}))
     .filter(hit=>hit.score).sort((a,b)=>b.score-a.score);
   results.replaceChildren();
-  if(!hits.length) results.textContent='Try “about”, “Conti”, “architecture” or “journal”.';
+  if(!hits.length) results.textContent='Try “about”, “Sentinel Hub”, “architecture” or “journal”.';
   for(const {topic:[title,,copy,path]} of hits.slice(0,2)){
     const card=document.createElement('article');
     const link=document.createElement('a');

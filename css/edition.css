@@ -242,3 +242,28 @@ dialog img{min-width:0;max-width:95vw;max-height:80dvh;object-fit:contain}
  .mast .download{font-size:0}
  .mast .download::after{content:"CV ↓";font-size:.72rem}
 }
+
+/* Keep secondary evidence available without competing with the original builds. */
+.decision summary,.lab-archive>summary{cursor:pointer;color:var(--cyan);font-weight:650;padding:14px 0}
+.decision,.lab-archive{border-top:1px solid var(--border)}
+.decision{font-size:.92rem;margin-top:1rem}
+.lab-archive{padding:1rem 0}
+.lab-archive .main{width:100%}
+.lab-archive .tile{max-width:660px;margin:1rem auto}
+.lab-archive .testimonial-card{max-width:660px;margin:auto}
+#sentinel-hub .zoom img{aspect-ratio:16/9;object-fit:contain}
+@media(prefers-reduced-motion:no-preference){
+ .opening .chip{animation:power-up .95s ease-out both,breathe 19s .95s alternate infinite ease-in-out}
+ .opening .identity{animation:none}
+ .opening .morphline{animation:illuminate .8s .12s ease-out both}
+}
+@keyframes power-up{
+ from{filter:brightness(.45)}
+ 65%{filter:brightness(1.25) drop-shadow(0 0 20px var(--glow-blue))}
+ to{filter:none}
+}
+@keyframes illuminate{
+ from{transform:translateY(6px);opacity:.55}
+ 60%{text-shadow:0 0 14px var(--electric-blue)}
+ to{transform:none;opacity:1}
+}
