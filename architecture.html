@@ -6,14 +6,38 @@
 <link rel="icon" href="assets/icon.svg"><link rel="preload" as="font" type="font/ttf" crossorigin href="assets/montserrat.ttf">
 <link rel="stylesheet" href="css/style.css?v=20261212"><link rel="stylesheet" href="css/extra.css?v=20261212"><link rel="stylesheet" href="css/pages.css?v=20261212"><link rel="stylesheet" href="css/edition.css?v=20261212">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Architecture library \u2014 JustJeff Cyber", "url": "https://justjeff211.github.io/architecture.html", "mainEntity": {"@type": "Person", "name": "Mojalefa L. Letsoara", "sameAs": ["https://github.com/Justjeff211", "https://www.linkedin.com/in/mojalefa-l-letsoara283b5a211/"]}}</script>
-<link rel="stylesheet" href="css/ares.css"></head><body id="top"><a href="#content" class="skip">Skip to content</a>
+<link rel="stylesheet" href="css/ares.css?v=3"><link rel="stylesheet" href="css/folio.css"></head><body id="top"><a href="#content" class="skip">Skip to content</a>
 <nav class="mast" aria-label="Main"><a class="mark" href="index.html">JUSTJEFF <b>CYBER.</b></a>
-<button id="menu" aria-controls="links" aria-expanded="false" hidden>Menu</button><div id="links"><a href="index.html#about">About</a><a href="index.html#capabilities">Expertise</a><a href="index.html#projects">Work</a><a href="certifications.html">Credentials</a><a href="journal.html">Journal</a><a href="journey.html">Journey</a><a href="index.html#contact">Contact</a></div>
+<button id="menu" aria-controls="links" aria-expanded="false" hidden>Menu</button><div id="links"><a href="index.html#about">About</a><a href="index.html#capabilities">Expertise</a><a href="index.html#projects">Work</a><a href="library.html">Library</a><a href="journal.html">Journal</a><a href="journey.html">Journey</a><a href="index.html#contact">Contact</a></div>
 <a class="download" href="assets/cv/Mojalefa-Letsoara-CV.pdf?v=20261212" download>Download CV ↓</a><button type="button" hidden data-theme-toggle aria-label="Switch to day mode">
 <span class="day"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg>Day</span>
 <span class="night"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/></svg>Night</span>
 </button><progress aria-label="Reading progress" value="0"></progress></nav>
-<main id="content" tabindex="-1"><header class="essay lead"><div class="kicker">Architecture library</div><h1>Understanding what we're defending.</h1><p>These are my reference designs. I use them to trace trust boundaries, identify monitoring points and think through failure modes. Stoneage is a separate implemented lab.</p></header><section class="essay" id="branch-office-architecture"><div class="kicker">Network design · conceptual</div><h2>Branch Office Network Architecture</h2><a class="zoom" href="assets/branch-office-architecture.webp"><img loading="lazy" src="assets/branch-office-architecture.webp" alt="Branch Office Network Architecture topology. Open full size."></a><ul>
+<main id="content" tabindex="-1"><header class="essay lead"><div class="kicker">Architecture library</div><h1>Understanding what we're defending.</h1><p>These are my reference designs. I use them to trace trust boundaries, identify monitoring points and think through failure modes. Stoneage is a separate implemented lab.</p></header>
+<section class="essay" id="explorer">
+<div class="kicker">Stoneage Logistics · Interactive lab map</div>
+<h2>Where does the evidence come from?</h2>
+<p>This logical view groups the sources I used in my hybrid lab. The lines show how I relate evidence during an investigation. They don’t represent individual network routes or live traffic.</p>
+<div id="trace">
+<div class="trace-head"><strong>Stoneage Logistics</strong><button type="button" hidden id="expand-map">Full screen ↗</button></div>
+<div class="trace-layout">
+<div class="trace-map">
+<svg aria-hidden="true" viewBox="0 0 300 300" preserveAspectRatio="none">
+<path d="M75 45 V85 Q75 100 90 100 H135 Q150 100 150 115 V140"/>
+<path d="M225 45 V85 Q225 100 210 100 H165 Q150 100 150 115 V140"/>
+<path d="M150 165 V255"/></svg>
+<button aria-pressed="true">Endpoints</button><button aria-pressed="false">Network</button>
+<button aria-pressed="false">Identity context</button><button aria-pressed="false">SIEMs</button>
+</div>
+<div class="trace-notes" aria-live="polite">
+<article><div class="kicker">01 · Windows and Linux</div><h3>What ran on the host?</h3><p>Sysmon gave me Windows process activity. On Linux I used auditd. I start with the host, user and time before looking for related activity elsewhere.</p><details><summary>Check the evidence</summary>Can I find a known local event in the collected logs with the same host and timestamp?</details></article>
+<article><div class="kicker">02 · Azure hub and spokes</div><h3>What crossed the boundary?</h3><p>I separated shared services from endpoint networks. Zeek supplied connection context and Suricata supplied network alerts.</p><details><summary>Check the evidence</summary>Compare the addresses and timing with the host activity. A sensor can only describe traffic it could observe.</details></article>
+<article><div class="kicker">03 · Active Directory</div><h3>Which identity was involved?</h3><p>I use the directory to put account activity in context. An account name helps connect events, but it doesn’t prove who was at the keyboard.</p><details><summary>Check the evidence</summary>Look for the same account and host in sign-in records. Check access rights before deciding whether the activity was expected.</details></article>
+<article><div class="kicker">04 · Security analytics</div><h3>Did the event arrive?</h3><p>I verified ingestion in Microsoft Sentinel, Splunk and Wazuh. Before drawing conclusions from an empty search, I check the source and time window.</p><details><summary>Check the evidence</summary>Compare the original event with the indexed record. Check time zones and field names before comparing results across tools.</details></article>
+</div></div></div>
+<a href="stoneage.html#decisions" class="more">Source · Stoneage build notes ↗</a>
+<a href="#branch-office-architecture" class="more">Seven reference designs ↓</a></section>
+<section class="essay" id="branch-office-architecture"><div class="kicker">Network design · conceptual</div><h2>Branch Office Network Architecture</h2><a class="zoom" href="assets/branch-office-architecture.webp"><img loading="lazy" src="assets/branch-office-architecture.webp" alt="Branch Office Network Architecture topology. Open full size."></a><ul>
 <li>Modern branch design increasingly uses <strong>SD-WAN with local breakout</strong>: low-risk traffic (general web browsing, SaaS apps like Microsoft 365) exits directly to the internet from the branch, while sensitive or internal traffic is still backhauled to head office or a cloud security stack for inspection.</li>
 <li>This is a direct evolution from the older hub-and-spoke model above and it keeps the security benefits of centralised inspection for traffic that needs it without forcing every request through head office regardless of risk.</li>
 <li>Branch resilience typically comes from a secondary uplink (e.g. an LTE/5G failover connection on the SD-WAN appliance) rather than a second physical circuit which keeps costs proportionate to a branch&#39;s size.</li>
@@ -63,7 +87,7 @@
 <p><strong>Reference:</strong> <a href="https://learn.microsoft.com/en-us/azure/virtual-wan/virtual-wan-about">Azure Virtual WAN documentation</a></p>
 
 </section><section class="essay" id="source"><div class="kicker">Source</div><h2>Diagram library</h2><a class="more" href="https://github.com/Justjeff211/enterprise-network-architecture-library">Original Mermaid files ↗</a></section></main>
-<footer class="end"><div><a class="more" href="https://github.com/Justjeff211">GitHub ↗</a><a class="more" href="https://www.linkedin.com/in/mojalefa-l-letsoara283b5a211/">LinkedIn ↗</a><a class="more" href="year-in-review/">Year in review ↗</a><a class="more" href="journal.html">Journal ↗</a></div><p>The work continues.<br>Mojalefa L. Letsoara.<br>JustJeff Cyber.</p><a href="#top">Back to top ↑</a></footer>
+<footer class="end"><div><a class="more" href="recruiter/">Recruiter overview ↗</a><a class="more" href="certifications.html">Credentials ↗</a><a class="more" href="workbench.html">Workbench ↗</a><a class="more" href="https://github.com/Justjeff211">GitHub ↗</a><a class="more" href="https://www.linkedin.com/in/mojalefa-l-letsoara283b5a211/">LinkedIn ↗</a><a class="more" href="year-in-review/">Year in review ↗</a><a class="more" href="journal.html">Journal ↗</a></div><p>The work continues.<br>Mojalefa L. Letsoara.<br>JustJeff Cyber.</p><a href="#top">Back to top ↑</a></footer>
 <dialog><form method="dialog"><button>Close ×</button></form><img alt=""></dialog>
 <script src="js/main.js?v=20261212"></script><script src="js/edition.js?v=20261212"></script>
-<script src="js/ares.js"></script></body></html>
+<script src="js/ares.js?v=3"></script><script src="js/folio.js"></script></body></html>
