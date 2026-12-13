@@ -4,7 +4,9 @@ Static portfolio for Mojalefa L. Letsoara, published from Justjeff211/justjeff21
 
 ## Why this portfolio exists
 
-I was 13 when my uncle started taking me to his friends’ houses to fix their computers. He’d confidently tell them, “He’ll fix it.”
+My brother had computers, and I’d sit beside him while he worked on them, watching what he did and trying to figure out how everything worked. I was fascinated without even realising it.
+
+When I was 13, my uncle would take me to his friends’ houses to fix their computers. He’d casually tell them, “He’ll fix it.”
 
 Most of the time, I did.
 
