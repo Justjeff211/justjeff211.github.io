@@ -72,3 +72,41 @@ body:has(#map-window[open]){overflow:hidden}
  .trace-map button[aria-pressed=true]{animation:choose-node .28s ease-out}
  @keyframes choose-node{from{transform:translateY(3px)}}
 }
+
+/* Keep the controls still while the document slides underneath. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+
+  .mast { view-transition-name: masthead; }
+  #ares-open { view-transition-name: assistant-button; }
+  .jump { view-transition-name: return-button; }
+
+  ::view-transition-old(root) {
+    animation: slide-away 380ms cubic-bezier(.22,.7,.22,1) both;
+    mix-blend-mode: normal;
+  }
+  ::view-transition-new(root) {
+    animation: slide-in 380ms cubic-bezier(.22,.7,.22,1) both;
+    mix-blend-mode: normal;
+  }
+  @keyframes slide-away {
+    to { transform: translateX(-16%); opacity: .35; }
+  }
+  @keyframes slide-in {
+    from { transform: translateX(100%); }
+  }
+
+  /* Follow the scroll position without snapping or intercepting links. */
+  @supports (animation-timeline: view()) {
+    main > section, main > article {
+      animation: section-entry auto linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 24%;
+    }
+    main > :is(section, article):is(:target, :has(:target)) { animation: none; }
+    @keyframes section-entry {
+      from { translate: 0 32px; opacity: .55; }
+      to { translate: none; opacity: 1; }
+    }
+  }
+}
